@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://b476ri3edt3t8"]
 
-[ext_resource type="Texture2D" uid="uid://7s5gjn3r6ll7" path="res://icon.svg" id="1_gojnm"]
-[ext_resource type="PackedScene" uid="uid://cyh8f3v1tonu" path="res://character.tscn" id="2_1c2mv"]
-[ext_resource type="Script" uid="uid://b0wsal4ptk4rx" path="res://area_2d.gd" id="3_f7g2b"]
+[ext_resource type="Texture2D" uid="uid://7s5gjn3r6ll7" path="res://sprites/icon.svg" id="1_gmgay"]
+[ext_resource type="PackedScene" uid="uid://cyh8f3v1tonu" path="res://character/character.tscn" id="2_w7r7j"]
+[ext_resource type="Script" uid="uid://b0wsal4ptk4rx" path="res://assorted buttons and areas/area_2d.gd" id="3_gmgay"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_50d48"]
 size = Vector2(132.42615, 122)
@@ -18,7 +18,7 @@ size = Vector2(867, 88)
 [node name="Icon" type="Sprite2D" parent="." unique_id=1840172795]
 position = Vector2(1383, 550)
 scale = Vector2(21.1875, 1)
-texture = ExtResource("1_gojnm")
+texture = ExtResource("1_gmgay")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Icon" unique_id=87304095]
 
@@ -26,14 +26,14 @@ texture = ExtResource("1_gojnm")
 position = Vector2(0.7775421, 2)
 shape = SubResource("RectangleShape2D_50d48")
 
-[node name="character" parent="." unique_id=1619308626 instance=ExtResource("2_1c2mv")]
-position = Vector2(616, 236)
+[node name="character" parent="." unique_id=1619308626 instance=ExtResource("2_w7r7j")]
+position = Vector2(715, 323)
 scale = Vector2(8.359375, 1)
 
 [node name="Icon2" type="Sprite2D" parent="." unique_id=2084152639]
 position = Vector2(78, 303)
 scale = Vector2(1, 2.78125)
-texture = ExtResource("1_gojnm")
+texture = ExtResource("1_gmgay")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Icon2" unique_id=1106566996]
 
@@ -42,7 +42,7 @@ position = Vector2(7.5, 3.4157257)
 shape = SubResource("RectangleShape2D_5fqg5")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=317707723]
-script = ExtResource("3_f7g2b")
+script = ExtResource("3_gmgay")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1669870273]
 position = Vector2(423.5, 34)

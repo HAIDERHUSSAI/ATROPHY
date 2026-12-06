@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://cyh8f3v1tonu"]
+
+[ext_resource type="Script" uid="uid://woe5p4iih2hl" path="res://character/character_body_2d.gd" id="1_pjt0s"]
+[ext_resource type="Texture2D" uid="uid://djmcru43js0q6" path="res://sprites/ionri-Sheet.svg" id="2_1l1n4"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_50d48"]
+radius = 29.0
+height = 64.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5fqg5"]
+radius = 26.0
+height = 52.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ugqs2"]
+atlas = ExtResource("2_1l1n4")
+region = Rect2(0, 0, 62, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hx151"]
+atlas = ExtResource("2_1l1n4")
+region = Rect2(62, 0, 62, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0rvpn"]
+atlas = ExtResource("2_1l1n4")
+region = Rect2(124, 0, 62, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6jyn"]
+atlas = ExtResource("2_1l1n4")
+region = Rect2(186, 0, 62, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tgjim"]
+atlas = ExtResource("2_1l1n4")
+region = Rect2(248, 0, 62, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wy5t8"]
+atlas = ExtResource("2_1l1n4")
+region = Rect2(310, 0, 62, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_50d48"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ugqs2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hx151")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0rvpn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o6jyn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tgjim")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wy5t8")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 5.0
+}]
+
+[node name="character" type="Node2D" unique_id=1619308626]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=783086211]
+script = ExtResource("1_pjt0s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=406297352]
+position = Vector2(4, 2)
+shape = SubResource("CapsuleShape2D_50d48")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1196990222]
+offset = Vector2(3, 2)
+position_smoothing_enabled = true
+
+[node name="Area2D" type="Area2D" parent="CharacterBody2D" unique_id=811610873 groups=["player"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/Area2D" unique_id=1712587461]
+position = Vector2(4, 2)
+shape = SubResource("CapsuleShape2D_5fqg5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=449914381]
+sprite_frames = SubResource("SpriteFrames_50d48")
+animation = &"run"

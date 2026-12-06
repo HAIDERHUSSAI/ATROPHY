@@ -13,11 +13,25 @@ config_version=5
 config/name="Atrophy"
 run/main_scene="uid://pikqnk2x0673"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="res://sprites/icon.svg"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=640
 
 [dotnet]
 
 project/assembly_name="Atrophy"
+
+[file_customization]
+
+folder_colors={
+"res://assorted buttons and areas/": "purple",
+"res://character/": "red",
+"res://levels/": "green",
+"res://sprites/": "blue"
+}
 
 [global_group]
 
@@ -58,6 +72,7 @@ shift={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"

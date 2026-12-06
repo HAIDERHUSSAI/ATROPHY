@@ -1,4 +1,4 @@
-extends Area2D
+extends Button
 
 
 # Called when the node enters the scene tree for the first time.
@@ -11,6 +11,5 @@ func _process(delta: float) -> void:
 	pass
 
 
-func _on_area_entered(area: Area2D) -> void:
-	if  area.is_in_group("player"):
-		get_tree().change_scene_to_file("res://room_up.tscn")
+func _on_pressed() -> void:
+	get_tree().change_scene_to_file("res://levels/test_level.tscn")
